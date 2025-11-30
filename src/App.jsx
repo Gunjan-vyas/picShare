@@ -144,9 +144,56 @@ const App = () => {
           {/* Success Message */}
           {files.length > 0 && files.every(f => f.status === 'success') && (
             <div className="mt-6 p-4 bg-green-50 border border-green-200 rounded-lg">
-              <p className="text-green-800 font-medium text-center">
+              <p className="text-green-800 font-medium text-center mb-3">
                 ✓ All files uploaded successfully!
               </p>
+            </div>
+          )}
+
+          {/* Uploaded Images Gallery */}
+          {files.filter(f => f.status === 'success' && f.url).length > 0 && (
+            <div className="mt-6">
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">
+                📷 Uploaded Images ({files.filter(f => f.status === 'success' && f.url).length})
+              </h3>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                {files
+                  .filter(f => f.status === 'success' && f.url)
+                  .map((file) => (
+                    <div key={file.id} className="relative group">
+                      <a
+                        href={file.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block"
+                      >
+                        <img
+                          src={file.url}
+                          alt={file.name}
+                          className="w-full h-32 object-cover rounded-lg border-2 border-gray-200 hover:border-blue-500 transition-all cursor-pointer"
+                        />
+                        <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all rounded-lg flex items-center justify-center">
+                          <span className="text-white opacity-0 group-hover:opacity-100 text-xs font-medium">
+                            Click to View
+                          </span>
+                        </div>
+                      </a>
+                      <div className="mt-2">
+                        <p className="text-xs text-gray-600 truncate" title={file.name}>
+                          {file.name}
+                        </p>
+                        <a
+                          href={file.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs text-blue-600 hover:underline break-all"
+                        >
+                          View Full Size
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+              </div>
             </div>
           )}
         </div>

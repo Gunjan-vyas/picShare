@@ -66,6 +66,42 @@ const FileItem = ({ file, onRemove, onRetry }) => {
         {file.status === 'error' && file.error && (
           <p className="text-xs text-red-600 mt-1">{file.error}</p>
         )}
+
+        {/* Uploaded URL Link */}
+        {file.status === 'success' && file.url && (
+          <div className="mt-2 flex items-center space-x-2">
+            <a
+              href={file.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-blue-600 hover:text-blue-800 hover:underline flex items-center space-x-1"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+              <span>View Image</span>
+            </a>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                navigator.clipboard.writeText(file.url);
+                // Show temporary feedback
+                const btn = e.target.closest('button');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '✓ Copied!';
+                btn.className = 'text-xs text-green-600 px-2 py-1 rounded';
+                setTimeout(() => {
+                  btn.innerHTML = originalText;
+                  btn.className = 'text-xs text-gray-500 hover:text-gray-700 px-2 py-1 rounded';
+                }, 2000);
+              }}
+              className="text-xs text-gray-500 hover:text-gray-700 px-2 py-1 rounded"
+              title="Copy link"
+            >
+              📋 Copy Link
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Status & Actions */}
